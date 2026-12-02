@@ -1,0 +1,148 @@
+{
+  "backToChannels": {
+    "message": "Zurück zu den Kanälen"
+  },
+  "languageLabel": {
+    "message": "Sprache"
+  },
+  "languageAuto": {
+    "message": "Automatisch"
+  },
+  "catalogLanguage": {
+    "message": "de"
+  },
+  "extensionDescription": {
+    "message": "Behalte deine Lieblingskanäle auf Twitch ohne Konto im Blick und lass dich benachrichtigen, wenn sie live gehen."
+  },
+  "optionsTitle": {
+    "message": "Twitch Live Tracker – Einstellungen"
+  },
+  "channelsHeading": {
+    "message": "Beobachtete Kanäle"
+  },
+  "channelsHelp": {
+    "message": "Ein Kanalname pro Zeile."
+  },
+  "save": {
+    "message": "Speichern"
+  },
+  "notificationsHeading": {
+    "message": "Benachrichtigungen"
+  },
+  "notificationsHelp": {
+    "message": "Erhalte eine Benachrichtigung, wenn ein Kanal auf deiner Liste live geht."
+  },
+  "enableNotifications": {
+    "message": "Benachrichtigungen aktivieren"
+  },
+  "testNotification": {
+    "message": "Testbenachrichtigung senden"
+  },
+  "settings": {
+    "message": "Einstellungen"
+  },
+  "openTwitch": {
+    "message": "Twitch in einem neuen Tab öffnen"
+  },
+  "addChannel": {
+    "message": "Kanal hinzufügen"
+  },
+  "channelsSaved": {
+    "message": "✓ Gespeicherte Kanäle: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "serviceNoResponse": {
+    "message": "Die Erweiterung antwortet nicht."
+  },
+  "sendFailed": {
+    "message": "Die Benachrichtigung konnte nicht gesendet werden. $reason$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveCount": {
+    "message": "$count$ live",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "loading": {
+    "message": "Wird geladen…"
+  },
+  "serviceUnavailable": {
+    "message": "Der Dienst ist nicht erreichbar."
+  },
+  "retryLater": {
+    "message": "Versuche es gleich noch einmal."
+  },
+  "nobodyLive": {
+    "message": "Momentan ist kein Kanal live."
+  },
+  "offline": {
+    "message": "Offline"
+  },
+  "liveBadge": {
+    "message": "LIVE"
+  },
+  "removeChannel": {
+    "message": "$channel$ aus deiner Kanalliste entfernen",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "collapsePreview": {
+    "message": "Vorschau für $channel$ einklappen",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "expandPreview": {
+    "message": "Vorschau für $channel$ ausklappen",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "noGame": {
+    "message": "Kein Spiel angegeben"
+  },
+  "noTitle": {
+    "message": "Ohne Titel"
+  },
+  "liveAlertTitle": {
+    "message": "🔴 $channel$ ist live!",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "streamStarted": {
+    "message": "Der Stream hat gerade begonnen."
+  },
+  "clickToWatch": {
+    "message": "Zum Ansehen klicken"
+  },
+  "testAlertTitle": {
+    "message": "🔴 Live-Benachrichtigung!"
+  },
+  "testAlertMessage": {
+    "message": "Dies ist eine Testbenachrichtigung."
+  },
+  "createFailed": {
+    "message": "Der Browser konnte die Benachrichtigung nicht erstellen."
+  }
+}

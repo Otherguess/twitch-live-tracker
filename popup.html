@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <div id="trackerView" class="popup-view">
+  <header>
+    <div class="title">
+      <h1><a class="home-link" href="https://www.twitch.tv/" target="_blank" rel="noopener" data-i18n="openTwitch" data-i18n-attr="title" title="Ouvrir Twitch dans un nouvel onglet"><span class="logo" aria-hidden="true">▶</span>Twitch Live</a></h1>
+      <span id="count" class="count"></span>
+    </div>
+    <button id="opts" class="icon" type="button" aria-controls="settingsView" title="Réglages" data-i18n="settings" data-i18n-attr="title aria-label">⚙</button>
+  </header>
+  <main id="content"></main>
+  <footer>
+    <form id="addForm"><input id="addInput" placeholder="Ajouter une chaîne" data-i18n="addChannel" data-i18n-attr="placeholder aria-label" autocomplete="off" spellcheck="false"><button data-i18n="addChannel" data-i18n-attr="aria-label">+</button></form>
+  </footer>
+  </div>
+  <div id="settingsView" class="popup-view" hidden>
+    <header class="settings-header">
+      <button id="back" class="icon" type="button" aria-controls="trackerView" aria-label="Retour aux chaînes" data-i18n="backToChannels" data-i18n-attr="title aria-label">←</button>
+      <h1 data-i18n="settings">Réglages</h1>
+    </header>
+    <iframe id="settingsFrame" title="Réglages" data-i18n="settings" data-i18n-attr="title"></iframe>
+  </div>
+  <script src="i18n.js"></script><script src="popup.js"></script>
+</body></html>

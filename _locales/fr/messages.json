@@ -1,0 +1,148 @@
+{
+  "backToChannels": {
+    "message": "Retour aux chaînes"
+  },
+  "languageLabel": {
+    "message": "Langue"
+  },
+  "languageAuto": {
+    "message": "Automatique"
+  },
+  "catalogLanguage": {
+    "message": "fr"
+  },
+  "extensionDescription": {
+    "message": "Surveillez vos streamers Twitch préférés sans compte : badge, popup et notifications quand ils passent en live."
+  },
+  "optionsTitle": {
+    "message": "Twitch Live Tracker – Réglages"
+  },
+  "channelsHeading": {
+    "message": "Chaînes à surveiller"
+  },
+  "channelsHelp": {
+    "message": "Un nom de chaîne par ligne."
+  },
+  "save": {
+    "message": "Enregistrer"
+  },
+  "notificationsHeading": {
+    "message": "Notifications"
+  },
+  "notificationsHelp": {
+    "message": "Recevez une alerte dès qu’une chaîne de votre liste démarre un live."
+  },
+  "enableNotifications": {
+    "message": "Activer les notifications"
+  },
+  "testNotification": {
+    "message": "Envoyer une notification de test"
+  },
+  "settings": {
+    "message": "Réglages"
+  },
+  "openTwitch": {
+    "message": "Ouvrir Twitch dans un nouvel onglet"
+  },
+  "addChannel": {
+    "message": "Ajouter une chaîne"
+  },
+  "channelsSaved": {
+    "message": "✓ Chaînes enregistrées : $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "serviceNoResponse": {
+    "message": "Le service de l’extension ne répond pas."
+  },
+  "sendFailed": {
+    "message": "Échec de l’envoi. $reason$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveCount": {
+    "message": "$count$ en live",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "loading": {
+    "message": "Chargement…"
+  },
+  "serviceUnavailable": {
+    "message": "Impossible de contacter le service."
+  },
+  "retryLater": {
+    "message": "Réessayez dans un instant."
+  },
+  "nobodyLive": {
+    "message": "Personne n’est en live pour le moment."
+  },
+  "offline": {
+    "message": "Hors ligne"
+  },
+  "liveBadge": {
+    "message": "LIVE"
+  },
+  "removeChannel": {
+    "message": "Retirer $channel$ des chaînes suivies",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "collapsePreview": {
+    "message": "Réduire l’aperçu de $channel$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "expandPreview": {
+    "message": "Déplier l’aperçu de $channel$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "noGame": {
+    "message": "Jeu non renseigné"
+  },
+  "noTitle": {
+    "message": "Sans titre"
+  },
+  "liveAlertTitle": {
+    "message": "🔴 $channel$ est en live !",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "streamStarted": {
+    "message": "Le stream vient de commencer."
+  },
+  "clickToWatch": {
+    "message": "Cliquez pour regarder"
+  },
+  "testAlertTitle": {
+    "message": "🔴 Notification de live !"
+  },
+  "testAlertMessage": {
+    "message": "Ceci est une notification de test."
+  },
+  "createFailed": {
+    "message": "Le navigateur n’a pas créé la notification."
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "backToChannels": {
+    "message": "Voltar aos canais"
+  },
+  "languageLabel": {
+    "message": "Idioma"
+  },
+  "languageAuto": {
+    "message": "Automático"
+  },
+  "catalogLanguage": {
+    "message": "pt-PT"
+  },
+  "extensionDescription": {
+    "message": "Acompanha os teus canais favoritos da Twitch sem conta e recebe notificações quando começarem a transmitir em direto."
+  },
+  "optionsTitle": {
+    "message": "Twitch Live Tracker – Definições"
+  },
+  "channelsHeading": {
+    "message": "Canais que acompanhas"
+  },
+  "channelsHelp": {
+    "message": "Um nome de canal por linha."
+  },
+  "save": {
+    "message": "Guardar"
+  },
+  "notificationsHeading": {
+    "message": "Notificações"
+  },
+  "notificationsHelp": {
+    "message": "Recebe um aviso quando um canal da tua lista entrar em direto."
+  },
+  "enableNotifications": {
+    "message": "Ativar notificações"
+  },
+  "testNotification": {
+    "message": "Enviar uma notificação de teste"
+  },
+  "settings": {
+    "message": "Definições"
+  },
+  "openTwitch": {
+    "message": "Abrir a Twitch num novo separador"
+  },
+  "addChannel": {
+    "message": "Adicionar um canal"
+  },
+  "channelsSaved": {
+    "message": "✓ Canais guardados: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "serviceNoResponse": {
+    "message": "A extensão não responde."
+  },
+  "sendFailed": {
+    "message": "Não foi possível enviar a notificação. $reason$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveCount": {
+    "message": "$count$ em direto",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "loading": {
+    "message": "A carregar…"
+  },
+  "serviceUnavailable": {
+    "message": "Não foi possível contactar o serviço."
+  },
+  "retryLater": {
+    "message": "Tenta novamente daqui a pouco."
+  },
+  "nobodyLive": {
+    "message": "De momento, nenhum canal está em direto."
+  },
+  "offline": {
+    "message": "Offline"
+  },
+  "liveBadge": {
+    "message": "EM DIRETO"
+  },
+  "removeChannel": {
+    "message": "Remover $channel$ da lista de canais",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "collapsePreview": {
+    "message": "Recolher a pré-visualização de $channel$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "expandPreview": {
+    "message": "Expandir a pré-visualização de $channel$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "noGame": {
+    "message": "Jogo não indicado"
+  },
+  "noTitle": {
+    "message": "Sem título"
+  },
+  "liveAlertTitle": {
+    "message": "🔴 $channel$ está em direto!",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "streamStarted": {
+    "message": "A transmissão acabou de começar."
+  },
+  "clickToWatch": {
+    "message": "Clica para ver"
+  },
+  "testAlertTitle": {
+    "message": "🔴 Notificação de direto!"
+  },
+  "testAlertMessage": {
+    "message": "Esta é uma notificação de teste."
+  },
+  "createFailed": {
+    "message": "O navegador não conseguiu criar a notificação."
+  }
+}

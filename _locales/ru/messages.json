@@ -1,0 +1,148 @@
+{
+  "backToChannels": {
+    "message": "Назад к каналам"
+  },
+  "languageLabel": {
+    "message": "Язык"
+  },
+  "languageAuto": {
+    "message": "Автоматически"
+  },
+  "catalogLanguage": {
+    "message": "ru"
+  },
+  "extensionDescription": {
+    "message": "Следите за любимыми каналами Twitch без аккаунта и получайте уведомления о начале трансляций."
+  },
+  "optionsTitle": {
+    "message": "Twitch Live Tracker — Настройки"
+  },
+  "channelsHeading": {
+    "message": "Отслеживаемые каналы"
+  },
+  "channelsHelp": {
+    "message": "По одному названию канала в строке."
+  },
+  "save": {
+    "message": "Сохранить"
+  },
+  "notificationsHeading": {
+    "message": "Уведомления"
+  },
+  "notificationsHelp": {
+    "message": "Получайте уведомления, когда канал из вашего списка выходит в эфир."
+  },
+  "enableNotifications": {
+    "message": "Включить уведомления"
+  },
+  "testNotification": {
+    "message": "Отправить тестовое уведомление"
+  },
+  "settings": {
+    "message": "Настройки"
+  },
+  "openTwitch": {
+    "message": "Открыть Twitch в новой вкладке"
+  },
+  "addChannel": {
+    "message": "Добавить канал"
+  },
+  "channelsSaved": {
+    "message": "✓ Сохранено каналов: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "serviceNoResponse": {
+    "message": "Расширение не отвечает."
+  },
+  "sendFailed": {
+    "message": "Не удалось отправить уведомление. $reason$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveCount": {
+    "message": "В эфире: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "loading": {
+    "message": "Загрузка…"
+  },
+  "serviceUnavailable": {
+    "message": "Не удалось связаться с сервисом."
+  },
+  "retryLater": {
+    "message": "Попробуйте ещё раз чуть позже."
+  },
+  "nobodyLive": {
+    "message": "Сейчас никто не ведёт трансляцию."
+  },
+  "offline": {
+    "message": "Не в эфире"
+  },
+  "liveBadge": {
+    "message": "В ЭФИРЕ"
+  },
+  "removeChannel": {
+    "message": "Удалить $channel$ из списка отслеживаемых каналов",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "collapsePreview": {
+    "message": "Свернуть предпросмотр канала $channel$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "expandPreview": {
+    "message": "Развернуть предпросмотр канала $channel$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "noGame": {
+    "message": "Игра не указана"
+  },
+  "noTitle": {
+    "message": "Без названия"
+  },
+  "liveAlertTitle": {
+    "message": "🔴 $channel$ в эфире!",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "streamStarted": {
+    "message": "Трансляция только что началась."
+  },
+  "clickToWatch": {
+    "message": "Нажмите, чтобы посмотреть"
+  },
+  "testAlertTitle": {
+    "message": "🔴 Уведомление о трансляции!"
+  },
+  "testAlertMessage": {
+    "message": "Это тестовое уведомление."
+  },
+  "createFailed": {
+    "message": "Браузеру не удалось создать уведомление."
+  }
+}

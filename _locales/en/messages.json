@@ -1,0 +1,148 @@
+{
+  "backToChannels": {
+    "message": "Back to channels"
+  },
+  "languageLabel": {
+    "message": "Language"
+  },
+  "languageAuto": {
+    "message": "Automatic"
+  },
+  "catalogLanguage": {
+    "message": "en"
+  },
+  "extensionDescription": {
+    "message": "Track your favorite Twitch streamers without an account. See who’s live and get notified when a stream starts."
+  },
+  "optionsTitle": {
+    "message": "Twitch Live Tracker – Settings"
+  },
+  "channelsHeading": {
+    "message": "Channels to track"
+  },
+  "channelsHelp": {
+    "message": "One channel name per line."
+  },
+  "save": {
+    "message": "Save"
+  },
+  "notificationsHeading": {
+    "message": "Notifications"
+  },
+  "notificationsHelp": {
+    "message": "Get an alert when a channel on your list goes live."
+  },
+  "enableNotifications": {
+    "message": "Enable notifications"
+  },
+  "testNotification": {
+    "message": "Send a test notification"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "openTwitch": {
+    "message": "Open Twitch in a new tab"
+  },
+  "addChannel": {
+    "message": "Add a channel"
+  },
+  "channelsSaved": {
+    "message": "✓ Channels saved: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "serviceNoResponse": {
+    "message": "The extension is not responding."
+  },
+  "sendFailed": {
+    "message": "Couldn’t send the notification. $reason$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveCount": {
+    "message": "$count$ live",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "loading": {
+    "message": "Loading…"
+  },
+  "serviceUnavailable": {
+    "message": "Couldn’t reach the service."
+  },
+  "retryLater": {
+    "message": "Try again in a moment."
+  },
+  "nobodyLive": {
+    "message": "No one is live right now."
+  },
+  "offline": {
+    "message": "Offline"
+  },
+  "liveBadge": {
+    "message": "LIVE"
+  },
+  "removeChannel": {
+    "message": "Remove $channel$ from your tracked channels",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "collapsePreview": {
+    "message": "Collapse the preview for $channel$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "expandPreview": {
+    "message": "Expand the preview for $channel$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "noGame": {
+    "message": "No game specified"
+  },
+  "noTitle": {
+    "message": "Untitled"
+  },
+  "liveAlertTitle": {
+    "message": "🔴 $channel$ is live!",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "streamStarted": {
+    "message": "The stream just started."
+  },
+  "clickToWatch": {
+    "message": "Click to watch"
+  },
+  "testAlertTitle": {
+    "message": "🔴 Live notification!"
+  },
+  "testAlertMessage": {
+    "message": "This is a test notification."
+  },
+  "createFailed": {
+    "message": "The browser couldn’t create the notification."
+  }
+}

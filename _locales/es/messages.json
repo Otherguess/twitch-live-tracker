@@ -1,0 +1,148 @@
+{
+  "backToChannels": {
+    "message": "Volver a los canales"
+  },
+  "languageLabel": {
+    "message": "Idioma"
+  },
+  "languageAuto": {
+    "message": "Automático"
+  },
+  "catalogLanguage": {
+    "message": "es"
+  },
+  "extensionDescription": {
+    "message": "Sigue tus canales favoritos de Twitch sin cuenta. Consulta quién está en directo y recibe un aviso cuando empiece una emisión."
+  },
+  "optionsTitle": {
+    "message": "Twitch Live Tracker – Ajustes"
+  },
+  "channelsHeading": {
+    "message": "Canales que sigues"
+  },
+  "channelsHelp": {
+    "message": "Un nombre de canal por línea."
+  },
+  "save": {
+    "message": "Guardar"
+  },
+  "notificationsHeading": {
+    "message": "Notificaciones"
+  },
+  "notificationsHelp": {
+    "message": "Recibe un aviso cuando un canal de tu lista empiece a emitir."
+  },
+  "enableNotifications": {
+    "message": "Activar las notificaciones"
+  },
+  "testNotification": {
+    "message": "Enviar una notificación de prueba"
+  },
+  "settings": {
+    "message": "Ajustes"
+  },
+  "openTwitch": {
+    "message": "Abrir Twitch en una pestaña nueva"
+  },
+  "addChannel": {
+    "message": "Añadir un canal"
+  },
+  "channelsSaved": {
+    "message": "✓ Canales guardados: $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "serviceNoResponse": {
+    "message": "La extensión no responde."
+  },
+  "sendFailed": {
+    "message": "No se pudo enviar la notificación. $reason$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveCount": {
+    "message": "$count$ en directo",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "loading": {
+    "message": "Cargando…"
+  },
+  "serviceUnavailable": {
+    "message": "No se pudo contactar con el servicio."
+  },
+  "retryLater": {
+    "message": "Inténtalo de nuevo en un momento."
+  },
+  "nobodyLive": {
+    "message": "No hay canales en directo ahora mismo."
+  },
+  "offline": {
+    "message": "Sin conexión"
+  },
+  "liveBadge": {
+    "message": "EN DIRECTO"
+  },
+  "removeChannel": {
+    "message": "Quitar $channel$ de los canales que sigues",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "collapsePreview": {
+    "message": "Contraer la vista previa de $channel$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "expandPreview": {
+    "message": "Ampliar la vista previa de $channel$",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "noGame": {
+    "message": "Juego sin especificar"
+  },
+  "noTitle": {
+    "message": "Sin título"
+  },
+  "liveAlertTitle": {
+    "message": "🔴 ¡$channel$ está en directo!",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "streamStarted": {
+    "message": "Acaba de empezar la emisión."
+  },
+  "clickToWatch": {
+    "message": "Haz clic para ver el directo"
+  },
+  "testAlertTitle": {
+    "message": "🔴 ¡Aviso de directo!"
+  },
+  "testAlertMessage": {
+    "message": "Esta es una notificación de prueba."
+  },
+  "createFailed": {
+    "message": "El navegador no pudo crear la notificación."
+  }
+}

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title data-i18n="optionsTitle">Twitch Live Tracker – Réglages</title>
+<style>
+:root{--bg:#0e0e10;--card:#1f1f23;--text:#efeff1;--muted:#adadb8;--accent:#9146ff}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:36px 16px}
+h1{display:flex;align-items:center;gap:10px;font-size:22px}
+.logo{display:grid;place-items:center;width:30px;height:30px;background:var(--accent);border-radius:8px;font-size:13px}
+.card{background:var(--card);border-radius:12px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 4px;font-size:16px} p{margin:0 0 10px;color:var(--muted);font-size:14px}
+textarea{box-sizing:border-box;display:block;width:100%;height:200px;min-height:3em;overflow-y:auto;background:var(--bg);color:var(--text);border:1px solid #38383f;border-radius:8px;padding:10px;font:inherit;resize:vertical;outline:none}
+textarea:focus{border-color:var(--accent)}
+button{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
+button:hover{background:#a970ff} button.sec{background:#38383f} button.sec:hover{background:#46464f}
+label{display:flex;align-items:center;gap:10px;cursor:pointer}
+.language-choice {
+  display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center;
+  gap:12px 24px; padding:14px 18px; margin-bottom:16px; border-radius:12px;
+  background:linear-gradient(110deg,#292333,var(--card) 65%);
+  box-shadow:inset 0 0 0 1px #38323f; color-scheme:dark;
+}
+.language-choice label { gap:10px; font-size:16px; font-weight:650; }
+.language-icon {
+  display:grid; place-items:center; width:34px; height:34px; border-radius:10px;
+  background:#3c2c50; color:#d5b5ff;
+}
+.language-globe { position:relative; box-sizing:border-box; width:18px; height:18px; border:1.5px solid; border-radius:50%; }
+.language-globe::before { content:""; position:absolute; inset:-1px 3px; border:1px solid; border-radius:50%; }
+.language-globe::after { content:""; position:absolute; inset:50% 0 auto; border-top:1px solid; }
+.language-field { position:relative; width:100%; max-width:21rem; justify-self:end; }
+.language-field::after {
+  content:""; position:absolute; top:50%; right:15px; width:6px; height:6px;
+  border:solid #c3addef0; border-width:0 1.5px 1.5px 0; transform:translateY(-65%) rotate(45deg); pointer-events:none;
+}
+#language {
+  appearance:none; box-sizing:border-box; width:100%; min-height:40px; padding:8px 36px 8px 12px;
+  background:#19171e; color:var(--text); border:1px solid #57505f; border-radius:8px;
+  font:inherit; font-size:14px; cursor:pointer;
+}
+#language:hover:not(:disabled) { background:#221d29; border-color:#9c80b9; }
+#language:focus-visible { outline:2px solid #be94ff; outline-offset:3px; }
+#language:disabled { opacity:.65; cursor:default; }
+@supports (appearance:base-select) {
+  #language, #language::picker(select) { appearance:base-select; }
+  #language::picker-icon { display:none; }
+  .language-field:has(#language:open)::after { transform:translateY(-25%) rotate(225deg); }
+  #language::picker(select) {
+    margin-block:5px; padding:4px; max-height:min(25rem,60vh); overflow-y:auto;
+    color:var(--text); background:#232027; border:1px solid #514656; border-radius:10px;
+    box-shadow:0 8px 24px #0006; font:inherit; font-size:14px;
+  }
+  #language option { display:flex; align-items:center; padding:7px 10px; border-radius:6px; cursor:pointer; }
+  #language option:checked { background:#3c2c50; color:#efddff; }
+  #language option:is(:hover,:focus-visible) { background:#44394f; }
+  #language option:focus-visible { outline:1px solid #be94ff; outline-offset:-1px; }
+  #language option::checkmark { order:1; margin-inline-start:auto; color:#d5b5ff; }
+}
+@media (max-width:520px) {
+  .language-choice { grid-template-columns:minmax(0,1fr); }
+  .language-field { max-width:none; }
+}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+.row{display:flex;gap:10px;align-items:center;margin-top:12px} #status{color:#6ee7a0;font-size:14px}
+#test-status:not(:empty){margin:10px 0 0}
+.in-popup { color-scheme:dark; }
+.in-popup body { font-size:13px; line-height:1.4; }
+.in-popup .wrap {
+  box-sizing:border-box; min-height:100vh; display:flex; flex-direction:column; gap:10px; padding:10px;
+}
+.in-popup .wrap > h1 { display:none; }
+.in-popup .card, .in-popup .language-choice { margin:0; padding:12px; border-radius:10px; }
+.in-popup .language-choice { grid-template-columns:auto minmax(0,1fr); gap:10px; align-items:center; }
+.in-popup .language-choice label, .in-popup h2 { font-size:14px; font-weight:650; }
+.in-popup .language-choice label { gap:7px; }
+.in-popup .language-icon { width:26px; height:26px; border-radius:7px; }
+.in-popup #language {
+  min-height:34px; padding:6px 28px 6px 10px; font-size:13px; line-height:1.3;
+  white-space:normal; overflow-wrap:anywhere; text-align:start;
+}
+.in-popup .language-field::after { right:12px; }
+.in-popup h2 { margin:0 0 3px; }
+.in-popup .card p { font-size:12px; line-height:1.45; }
+.in-popup .channels-card { display:flex; flex-direction:column; flex:1 0 auto; }
+.in-popup .list-space { position:relative; flex:1 0 auto; min-height:3em; }
+.in-popup textarea {
+  position:absolute; inset:0; height:100%; max-height:100%; padding:8px 10px; line-height:1.45;
+  background:#151418; scrollbar-width:thin;
+}
+.in-popup .row { margin-top:9px; }
+.in-popup button { min-height:32px; padding:6px 12px; }
+.in-popup :is(button,input,textarea):focus-visible { outline:2px solid #be94ff; outline-offset:2px; }
+.in-popup .save-row { justify-content:flex-end; }
+.in-popup #status { order:-1; margin-inline-end:auto; font-size:12px; }
+.in-popup .notifications-card {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; column-gap:12px;
+}
+.in-popup .notifications-card h2 { grid-area:1 / 1; margin:0; }
+.in-popup .notifications-card > p, .in-popup .notifications-card .row { grid-column:1 / -1; margin:0; }
+.in-popup #notifications-help { margin:3px 0 10px; }
+.in-popup .notify-toggle { grid-area:1 / 2; position:relative; min-height:28px; }
+.in-popup .notify-toggle span {
+  position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;
+}
+.in-popup #notify {
+  appearance:none; box-sizing:border-box; width:34px; height:20px; margin:0; padding:2px;
+  border:1px solid #76717e; border-radius:20px; background:#45414b; cursor:pointer;
+}
+.in-popup #notify::before {
+  content:""; display:block; width:14px; height:14px; border-radius:50%; background:#fff;
+}
+.in-popup #notify:checked { background:#8241db; border-color:#a167f1; }
+.in-popup #notify:checked::before { transform:translateX(14px); }
+.in-popup #test { width:100%; background:transparent; color:#e7def4; border:1px solid #52485e; }
+.in-popup #test:hover { background:#302937; }
+.in-popup #test-status:not(:empty) { margin-top:8px; }
+@media (max-width:320px) {
+  .in-popup .language-choice { grid-template-columns:minmax(0,1fr); }
+}
+@media (forced-colors:active) {
+  .in-popup #notify { appearance:auto; }
+  .in-popup #notify::before { display:none; }
+}
+</style></head><body><div class="wrap">
+<h1><span class="logo">▶</span>Twitch Live Tracker</h1>
+<div class="language-choice">
+  <label for="language">
+    <span class="language-icon" aria-hidden="true"><span class="language-globe"></span></span>
+    <span data-i18n="languageLabel">Langue</span>
+  </label>
+  <div class="language-field">
+    <select id="language" disabled><option value="auto" data-i18n="languageAuto">Automatique</option></select>
+  </div>
+</div>
+<div class="card channels-card"><h2 id="channels-heading" data-i18n="channelsHeading">Chaînes à surveiller</h2>
+<p id="channels-help" data-i18n="channelsHelp">Un nom de chaîne par ligne.</p>
+<div class="list-space">
+  <textarea id="list" spellcheck="false" aria-labelledby="channels-heading" aria-describedby="channels-help"></textarea>
+</div>
+<div class="row save-row"><button id="save" data-i18n="save">Enregistrer</button><span id="status" role="status"></span></div></div>
+<div class="card notifications-card"><h2 data-i18n="notificationsHeading">Notifications</h2>
+<p id="notifications-help" data-i18n="notificationsHelp">Recevez une alerte dès qu'une chaîne de votre liste démarre un live.</p>
+<label class="notify-toggle"><input type="checkbox" id="notify" aria-describedby="notifications-help"><span data-i18n="enableNotifications">Activer les notifications</span></label>
+<div class="row"><button type="button" class="sec" id="test" data-i18n="testNotification">Envoyer une notification de test</button></div>
+<p id="test-status" role="status"></p></div>
+<script src="i18n.js"></script><script src="options.js"></script></div></body></html>

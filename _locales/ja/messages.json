@@ -1,0 +1,148 @@
+{
+  "backToChannels": {
+    "message": "チャンネル一覧に戻る"
+  },
+  "languageLabel": {
+    "message": "言語"
+  },
+  "languageAuto": {
+    "message": "自動"
+  },
+  "catalogLanguage": {
+    "message": "ja"
+  },
+  "extensionDescription": {
+    "message": "アカウントなしでお気に入りのTwitchチャンネルの配信状況を確認し、配信開始の通知を受け取れます。"
+  },
+  "optionsTitle": {
+    "message": "Twitch Live Tracker – 設定"
+  },
+  "channelsHeading": {
+    "message": "チェックするチャンネル"
+  },
+  "channelsHelp": {
+    "message": "チャンネル名を1行に1つずつ入力してください。"
+  },
+  "save": {
+    "message": "保存"
+  },
+  "notificationsHeading": {
+    "message": "通知"
+  },
+  "notificationsHelp": {
+    "message": "リストにあるチャンネルが配信を始めると通知します。"
+  },
+  "enableNotifications": {
+    "message": "通知を有効にする"
+  },
+  "testNotification": {
+    "message": "テスト通知を送信"
+  },
+  "settings": {
+    "message": "設定"
+  },
+  "openTwitch": {
+    "message": "新しいタブでTwitchを開く"
+  },
+  "addChannel": {
+    "message": "チャンネルを追加"
+  },
+  "channelsSaved": {
+    "message": "✓ $count$件のチャンネルを保存しました",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "serviceNoResponse": {
+    "message": "拡張機能が応答しません。"
+  },
+  "sendFailed": {
+    "message": "通知を送信できませんでした。$reason$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveCount": {
+    "message": "$count$チャンネルが配信中",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "loading": {
+    "message": "読み込み中…"
+  },
+  "serviceUnavailable": {
+    "message": "サービスに接続できませんでした。"
+  },
+  "retryLater": {
+    "message": "しばらくしてからもう一度お試しください。"
+  },
+  "nobodyLive": {
+    "message": "現在配信中のチャンネルはありません。"
+  },
+  "offline": {
+    "message": "オフライン"
+  },
+  "liveBadge": {
+    "message": "配信中"
+  },
+  "removeChannel": {
+    "message": "$channel$をリストから削除",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "collapsePreview": {
+    "message": "$channel$のプレビューを折りたたむ",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "expandPreview": {
+    "message": "$channel$のプレビューを展開",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "noGame": {
+    "message": "ゲーム未設定"
+  },
+  "noTitle": {
+    "message": "タイトルなし"
+  },
+  "liveAlertTitle": {
+    "message": "🔴 $channel$が配信を開始しました！",
+    "placeholders": {
+      "channel": {
+        "content": "$1"
+      }
+    }
+  },
+  "streamStarted": {
+    "message": "配信が始まりました。"
+  },
+  "clickToWatch": {
+    "message": "クリックして視聴"
+  },
+  "testAlertTitle": {
+    "message": "🔴 配信開始通知"
+  },
+  "testAlertMessage": {
+    "message": "これはテスト通知です。"
+  },
+  "createFailed": {
+    "message": "ブラウザで通知を作成できませんでした。"
+  }
+}
