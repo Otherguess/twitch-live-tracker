@@ -9,7 +9,8 @@ const languageNames = {
   "pt-BR": "Português (Brasil)",
   "pt-PT": "Português (Portugal)"
 };
-const nativeI18n = globalThis.chrome?.runtime?.id && chrome.i18n;
+const extensionApi = globalThis.browser ?? globalThis.chrome;
+const nativeI18n = extensionApi?.runtime?.id && extensionApi.i18n;
 const nativeLanguage = nativeI18n?.getMessage?.("catalogLanguage") || "fr";
 const browserLanguage = nativeI18n?.getUILanguage?.() || nativeLanguage;
 const browserLocale = {
@@ -21,7 +22,7 @@ const catalogCache = new Map();
 
 async function loadCatalog(language) {
   const directory = language.replace("-", "_");
-  const response = await fetch(chrome.runtime.getURL(`_locales/${directory}/messages.json`));
+  const response = await fetch(extensionApi.runtime.getURL(`_locales/${directory}/messages.json`));
   if (!response.ok) throw new Error(`Invalid locale: ${language}`);
   const entries = await response.json();
   return {

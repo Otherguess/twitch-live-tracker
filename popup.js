@@ -14,7 +14,6 @@ const pairSizeObserver = new ResizeObserver(() => {
     main.style.setProperty("--pair-height", height + "px");
   }
 });
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 const clean = l => l.trim().toLowerCase().replace(/^(?:https?:\/\/)?(?:www\.)?twitch\.tv\//, "").replace(/[/?#].*$/, "").replace(/^@/, "");
 
 let durationFormats;
@@ -37,8 +36,87 @@ function streamUptime(stream) {
 }
 
 function removeButton(login) {
-  const label = esc(message("removeChannel", login));
-  return `<button type="button" data-rm="${esc(login)}" title="${label}" aria-label="${label}">×</button>`;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.dataset.rm = login;
+  button.textContent = "×";
+  button.title = message("removeChannel", login);
+  button.setAttribute("aria-label", button.title);
+  return button;
+}
+
+function emptyState(icon, text, detail) {
+  const box = document.createElement("div");
+  box.className = "empty";
+  const symbol = document.createElement("span");
+  symbol.className = "big";
+  symbol.textContent = icon;
+  box.append(symbol, text);
+  if (detail) box.append(document.createElement("br"), detail);
+  return box;
+}
+
+const cardTemplate = document.createElement("template");
+cardTemplate.innerHTML = `
+  <div class="card">
+    <a class="stream-link" target="_blank">
+      <div class="thumb"><img alt="">
+        <span class="badge live"></span><span class="badge view"></span><span class="badge up"></span>
+      </div>
+      <div class="info"><div class="name"></div><div class="game"></div><div class="ttl"></div></div>
+    </a>
+    <button type="button" data-preview></button>
+  </div>`;
+
+function streamCard(stream) {
+  const card = cardTemplate.content.firstElementChild.cloneNode(true);
+  const { login } = stream;
+  const encoded = encodeURIComponent(login);
+  card.querySelector("a").href = "https://twitch.tv/" + encoded;
+  const preview = card.querySelector(".thumb");
+  preview.id = "preview-" + login;
+  preview.querySelector("img").src = `https://static-cdn.jtvnw.net/previews-ttv/live_user_${encoded}-440x248.jpg?t=${Math.floor(Date.now() / 60000)}`;
+  card.querySelector(".live").textContent = message("liveBadge");
+  const viewers = card.querySelector(".view");
+  if (stream.viewers == null) viewers.remove();
+  else viewers.textContent = "👁 " + numberFormat.format(stream.viewers);
+  const uptime = card.querySelector(".up");
+  uptime.textContent = streamUptime(stream);
+  if (!uptime.textContent) uptime.remove();
+
+  if (stream.logo) {
+    const logo = document.createElement("img");
+    logo.className = "channel-logo";
+    logo.src = stream.logo;
+    logo.alt = "";
+    logo.addEventListener("error", () => logo.remove(), { once: true });
+    card.querySelector(".info").prepend(logo);
+  }
+  card.querySelector(".name").textContent = login;
+  const game = card.querySelector(".game");
+  game.textContent = stream.game ?? "";
+  game.dataset.emptyLabel = message("noGame");
+  const title = card.querySelector(".ttl");
+  title.title = title.textContent = stream.title ?? "";
+  title.dataset.emptyLabel = message("noTitle");
+  const toggle = card.querySelector("[data-preview]");
+  toggle.dataset.preview = login;
+  toggle.setAttribute("aria-controls", preview.id);
+  card.append(removeButton(login));
+  return card;
+}
+
+function offlineChip(login) {
+  const chip = document.createElement("span");
+  chip.className = "chip";
+  const link = document.createElement("a");
+  link.href = "https://twitch.tv/" + encodeURIComponent(login);
+  link.target = "_blank";
+  const label = document.createElement("span");
+  label.textContent = login;
+  link.append(label);
+  chip.append(link, removeButton(login));
+  return chip;
 }
 
 function sizeChipLabels(labels) {
@@ -72,7 +150,7 @@ function setPreviewExpanded(button, expanded) {
 let renderRevision = 0;
 async function render() {
   const revision = ++renderRevision;
-  const state = await chrome.storage.local.get(["channels", "streams", "offline", "error", "updatedAt", "language"]);
+  const state = await extensionApi.storage.local.get(["channels", "streams", "offline", "error", "updatedAt", "language"]);
   const locale = await getLocalization(state.language);
   if (revision !== renderRevision) return;
   if (localizeDocument(locale)) {
@@ -94,31 +172,27 @@ async function render() {
   $("count").textContent = streams.length ? message("liveCount", numberFormat.format(streams.length)) : "";
 
   if (error === "SERVICE_UNAVAILABLE") {
-    main.innerHTML = `<div class="empty"><span class="big">⚠️</span>${esc(message("serviceUnavailable"))}<br>${esc(message("retryLater"))}</div>`;
+    main.replaceChildren(emptyState("⚠️", message("serviceUnavailable"), message("retryLater")));
     return;
   }
-  if (!updatedAt) { main.innerHTML = `<div class="empty"><span class="big">⏳</span>${esc(message("loading"))}</div>`; return; }
+  if (!updatedAt) {
+    main.replaceChildren(emptyState("⏳", message("loading")));
+    return;
+  }
 
-  let html = streams.length ? streams.map(s => {
-    const thumb = `https://static-cdn.jtvnw.net/previews-ttv/live_user_${encodeURIComponent(s.login)}-440x248.jpg?t=${Math.floor(Date.now() / 60000)}`;
-    const up = streamUptime(s);
-    return `<div class="card"><a class="stream-link" target="_blank" href="https://twitch.tv/${esc(s.login)}">
-      <div id="preview-${esc(s.login)}" class="thumb"><img src="${esc(thumb)}" alt="">
-        <span class="badge live">${esc(message("liveBadge"))}</span>
-        ${s.viewers != null ? `<span class="badge view">👁 ${numberFormat.format(s.viewers)}</span>` : ""}
-        ${up ? `<span class="badge up">${esc(up)}</span>` : ""}</div>
-      <div class="info">
-        ${s.logo ? `<img class="channel-logo" src="${esc(s.logo)}" alt="">` : ""}
-        <div class="name">${esc(s.login)}</div>
-        <div class="game" data-empty-label="${esc(message("noGame"))}">${esc(s.game)}</div>
-        <div class="ttl" data-empty-label="${esc(message("noTitle"))}" title="${esc(s.title)}">${esc(s.title)}</div></div></a>
-      <button type="button" data-preview="${esc(s.login)}" aria-controls="preview-${esc(s.login)}"></button>
-      ${removeButton(s.login)}</div>`;
-  }).join("") : `<div class="empty"><span class="big">😴</span>${esc(message("nobodyLive"))}</div>`;
-
-  const chip = l => `<span class="chip"><a target="_blank" href="https://twitch.tv/${esc(l)}"><span>${esc(l)}</span></a>${removeButton(l)}</span>`;
-  if (offline.length) html += `<div class="section offline-heading">${esc(message("offline"))}</div><div class="chips">${offline.map(chip).join("")}</div>`;
-  main.innerHTML = html;
+  const content = document.createDocumentFragment();
+  for (const stream of streams) content.append(streamCard(stream));
+  if (!streams.length) content.append(emptyState("😴", message("nobodyLive")));
+  if (offline.length) {
+    const heading = document.createElement("div");
+    heading.className = "section offline-heading";
+    heading.textContent = message("offline");
+    const chips = document.createElement("div");
+    chips.className = "chips";
+    for (const login of offline) chips.append(offlineChip(login));
+    content.append(heading, chips);
+  }
+  main.replaceChildren(content);
   sizeChipLabels(main.querySelectorAll(".chip a span"));
   if (streams.length >= 2) {
     pairSizeObserver.observe(main.children[0]);
@@ -126,10 +200,6 @@ async function render() {
   }
   const offlineHeading = main.querySelector(".offline-heading");
   if (offlineHeading) offlineHeadingObserver.observe(offlineHeading);
-
-  for (const logo of main.querySelectorAll(".channel-logo")) {
-    logo.addEventListener("error", () => logo.remove(), { once: true });
-  }
 
   for (const button of main.querySelectorAll("[data-preview]")) {
     const key = "compact:" + button.dataset.preview;
@@ -143,10 +213,10 @@ async function render() {
   }
 
   main.querySelectorAll("[data-rm]").forEach(b => b.onclick = async () => {
-    const { channels = [] } = await chrome.storage.local.get("channels");
-    await chrome.storage.local.set({ channels: channels.filter(c => c !== b.dataset.rm) });
+    const { channels = [] } = await extensionApi.storage.local.get("channels");
+    await extensionApi.storage.local.set({ channels: channels.filter(c => c !== b.dataset.rm) });
     localStorage.removeItem("compact:" + b.dataset.rm);
-    chrome.runtime.sendMessage({ type: "refresh" });
+    extensionApi.runtime.sendMessage({ type: "refresh" });
   });
 }
 
@@ -167,11 +237,11 @@ $("addForm").onsubmit = async e => {
   e.preventDefault();
   const name = clean($("addInput").value);
   if (!/^[a-z0-9_]{1,25}$/.test(name)) return;
-  const { channels = [] } = await chrome.storage.local.get("channels");
-  if (!channels.includes(name)) await chrome.storage.local.set({ channels: [...channels, name] });
+  const { channels = [] } = await extensionApi.storage.local.get("channels");
+  if (!channels.includes(name)) await extensionApi.storage.local.set({ channels: [...channels, name] });
   $("addInput").value = "";
-  chrome.runtime.sendMessage({ type: "refresh" });
+  extensionApi.runtime.sendMessage({ type: "refresh" });
 };
-chrome.storage.onChanged.addListener(render);
+extensionApi.storage.onChanged.addListener(render);
 render();
-chrome.runtime.sendMessage({ type: "refresh" });
+extensionApi.runtime.sendMessage({ type: "refresh" });

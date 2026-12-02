@@ -1,4 +1,6 @@
-importScripts("i18n.js");
+if (typeof importScripts === "function") importScripts("i18n.js");
+
+const isFirefox = extensionApi.runtime.getURL("").startsWith("moz-extension://");
 
 const IVR_USERS = "https://api.ivr.fi/v2/twitch/user";
 const BATCH_SIZE = 25;
@@ -26,7 +28,7 @@ async function checkBatch(logins) {
 }
 
 async function poll() {
-  const { channels = [] } = await chrome.storage.local.get("channels");
+  const { channels = [] } = await extensionApi.storage.local.get("channels");
   // IVR refuse tout le lot si un pseudo commence par un souligné.
   const logins = channels.filter(login => !login.startsWith("_"));
   const requests = [];
@@ -40,7 +42,7 @@ async function poll() {
       for (const [login, result] of batch.value) results.set(login, result);
     }
   }
-  const state = await chrome.storage.local.get(["channels", "knownLive", "notify", "language"]);
+  const state = await extensionApi.storage.local.get(["channels", "knownLive", "notify", "language"]);
   if (JSON.stringify(channels) !== JSON.stringify(state.channels ?? [])) return false;
   const { knownLive, notify = true } = state;
 
@@ -53,9 +55,9 @@ async function poll() {
   }
 
   if (batches.length && batches.every(batch => batch.status === "rejected")) {
-    await chrome.storage.local.set({ error: "SERVICE_UNAVAILABLE" });
-    chrome.action.setBadgeBackgroundColor({ color: "#d33" });
-    chrome.action.setBadgeText({ text: "!" });
+    await extensionApi.storage.local.set({ error: "SERVICE_UNAVAILABLE" });
+    extensionApi.action.setBadgeBackgroundColor({ color: "#d33" });
+    extensionApi.action.setBadgeText({ text: "!" });
     return true;
   }
 
@@ -65,22 +67,21 @@ async function poll() {
   if (knownLive && notify) {
     const { message } = await getLocalization(state.language);
     for (const s of streams.filter(s => !knownLive.includes(s.login))) {
-      chrome.notifications.create("live-" + s.login, {
+      extensionApi.notifications.create("live-" + s.login, {
         type: "basic",
-        iconUrl: "icons/icon128.png",
+        iconUrl: extensionApi.runtime.getURL("icons/icon128.png"),
         title: message("liveAlertTitle", s.login),
         message: [s.game, s.title].filter(Boolean).join(" — ") || message("streamStarted"),
-        contextMessage: message("clickToWatch"),
-        priority: 2
+        ...(isFirefox ? {} : { contextMessage: message("clickToWatch"), priority: 2 })
       });
     }
   }
-  await chrome.storage.local.set({
+  await extensionApi.storage.local.set({
     knownLive: [...liveLogins, ...keep], streams,
     offline, failed, error: null, updatedAt: Date.now()
   });
-  chrome.action.setBadgeBackgroundColor({ color: "#18181B" });
-  chrome.action.setBadgeText({ text: streams.length ? String(streams.length) : "" });
+  extensionApi.action.setBadgeBackgroundColor({ color: "#18181B" });
+  extensionApi.action.setBadgeText({ text: streams.length ? String(streams.length) : "" });
   return true;
 }
 
@@ -96,33 +97,29 @@ function refresh() {
   return pendingRefresh;
 }
 
-function schedule() { chrome.alarms.create("poll", { periodInMinutes: 0.5 }); }
+function schedule() { extensionApi.alarms.create("poll", { periodInMinutes: 0.5 }); }
 
-chrome.runtime.onInstalled.addListener(async () => {
+extensionApi.runtime.onInstalled.addListener(async () => {
   schedule();
   await refresh();
 });
-chrome.runtime.onStartup.addListener(() => { schedule(); refresh(); });
-chrome.alarms.onAlarm.addListener(a => { if (a.name === "poll") refresh(); });
-chrome.notifications.onClicked.addListener(id => {
-  if (id.startsWith("live-")) chrome.tabs.create({ url: "https://twitch.tv/" + id.slice(5) });
+extensionApi.runtime.onStartup.addListener(() => { schedule(); refresh(); });
+extensionApi.alarms.onAlarm.addListener(a => { if (a.name === "poll") refresh(); });
+extensionApi.notifications.onClicked.addListener(id => {
+  if (id.startsWith("live-")) extensionApi.tabs.create({ url: "https://twitch.tv/" + id.slice(5) });
 });
-async function sendTestNotification(send) {
-  const { language } = await chrome.storage.local.get("language");
+async function sendTestNotification() {
+  const { language } = await extensionApi.storage.local.get("language");
   const { message } = await getLocalization(language);
-  chrome.notifications.create({
-    type: "basic", iconUrl: "icons/icon128.png", title: message("testAlertTitle"),
-    message: message("testAlertMessage"), priority: 2
-  }, id => {
-    const error = chrome.runtime.lastError;
-    send(id && !error ? { ok: true } : {
-      ok: false, error: error?.message || message("createFailed")
-    });
+  const id = await extensionApi.notifications.create({
+    type: "basic", iconUrl: extensionApi.runtime.getURL("icons/icon128.png"), title: message("testAlertTitle"),
+    message: message("testAlertMessage"), ...(isFirefox ? {} : { priority: 2 })
   });
+  return id ? { ok: true } : { ok: false, error: message("createFailed") };
 }
 
-chrome.runtime.onMessage.addListener((msg, _s, send) => {
+extensionApi.runtime.onMessage.addListener((msg, _s, send) => {
   if (msg.type === "refresh") refresh().then(() => send({ ok: true }), () => send({ ok: false }));
-  if (msg.type === "test") sendTestNotification(send).catch(error => send({ ok: false, error: error.message }));
+  if (msg.type === "test") sendTestNotification().then(send, error => send({ ok: false, error: error.message }));
   return msg.type === "refresh" || msg.type === "test";
 });

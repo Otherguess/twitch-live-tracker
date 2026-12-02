@@ -16,7 +16,7 @@ if (window.frameElement && location.hash === "#popup") {
   window.addEventListener("resize", limitListHeight);
 }
 
-const inExtension = Boolean(globalThis.chrome?.runtime?.id);
+const inExtension = Boolean(extensionApi?.runtime?.id);
 const openOptionsHint = "Ouvre les options de Twitch Live Tracker depuis la page Extensions de ton navigateur.";
 let languageRevision = 0;
 async function showLanguage(preference) {
@@ -34,14 +34,14 @@ if (inExtension) {
     option.lang = value;
     $("language").add(option);
   }
-  chrome.storage.local.get(["channels", "notify", "language"], async ({ channels = [], notify = true, language }) => {
+  extensionApi.storage.local.get(["channels", "notify", "language"]).then(async ({ channels = [], notify = true, language }) => {
     await showLanguage(language);
     $("list").value = [...channels].sort(compareLogins).join("\n");
     $("notify").checked = notify;
     $("language").disabled = false;
   });
-  $("language").onchange = () => chrome.storage.local.set({ language: $("language").value });
-  chrome.storage.onChanged.addListener((changes, area) => {
+  $("language").onchange = () => extensionApi.storage.local.set({ language: $("language").value });
+  extensionApi.storage.onChanged.addListener((changes, area) => {
     if (area === "local" && changes.language) showLanguage(changes.language.newValue);
   });
 } else {
@@ -51,12 +51,12 @@ if (inExtension) {
 $("save").onclick = async () => {
   const logins = $("list").value.split("\n").map(clean).filter(l => /^[a-z0-9_]{1,25}$/.test(l));
   const channels = [...new Set(logins)].sort(compareLogins);
-  await chrome.storage.local.set({ channels, knownLive: null, streams: [], offline: [], failed: [] });
+  await extensionApi.storage.local.set({ channels, knownLive: null, streams: [], offline: [], failed: [] });
   $("list").value = channels.join("\n");
   flash(message("channelsSaved", numberFormat.format(channels.length)));
-  chrome.runtime.sendMessage({ type: "refresh" });
+  extensionApi.runtime.sendMessage({ type: "refresh" });
 };
-$("notify").onchange = () => chrome.storage.local.set({ notify: $("notify").checked });
+$("notify").onchange = () => extensionApi.storage.local.set({ notify: $("notify").checked });
 $("test").onclick = async () => {
   const status = $("test-status");
   if (!inExtension) {
@@ -66,7 +66,7 @@ $("test").onclick = async () => {
   $("test").disabled = true;
   status.textContent = "";
   try {
-    const result = await chrome.runtime.sendMessage({ type: "test" });
+    const result = await extensionApi.runtime.sendMessage({ type: "test" });
     if (!result?.ok) throw new Error(result?.error || message("serviceNoResponse"));
   } catch (error) {
     status.textContent = message("sendFailed", error.message);
